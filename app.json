@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "BusStopRun",
+    "slug": "busstoprun",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.yejunhui811.busstoprun",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSExceptionDomains": {
+            "ws.bus.go.kr": {
+              "NSExceptionAllowsInsecureHTTPLoads": true
+            }
+          }
+        }
+      }
+    },
+    "android": {
+      "package": "com.yejunhui811.busstoprun"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "정류장까지의 거리를 계산하기 위해 위치를 사용합니다.",
+          "locationAlwaysAndWhenInUsePermission": "앱을 켜지 않아도 정류장 300m 앞에서 '지금 뛰면 탈 수 있는지' 알려드리기 위해 위치를 사용합니다.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "expo-notifications"
+    ]
+  }
+}

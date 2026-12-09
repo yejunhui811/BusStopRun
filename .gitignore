@@ -1,0 +1,35 @@
+# 의존성 (npm install 로 다시 받을 수 있음)
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# 네이티브 폴더 (expo run:android / run:ios 가 자동으로 만듦)
+/ios
+/android
+
+# 🔑 API 키 등 비밀 정보 — 절대 올리지 마세요!
+.env
+.env.local
+.env.*.local
+
+# 빌드 산출물
+*.apk
+*.aab
+*.ipa
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
