@@ -1,0 +1,35 @@
+# 🧪 자동 테스트
+#
+# main 에 코드가 올라오거나 Pull Request 가 만들어지면 GitHub 가 자동으로 테스트를 돌립니다.
+# 결과는 PR 화면 아래쪽, 또는 저장소의 "Actions" 탭에서 볼 수 있어요. (✅ 통과 / ❌ 실패)
+#
+# 지금은 계산 로직 테스트(npm test)만 돌립니다.
+# 타입 검사(npm run typecheck)는 이슈 #3 에서 확인한 뒤 추가할 예정입니다.
+
+name: 테스트
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: 계산 로직 테스트
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: Node.js 22 준비
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # package-lock.json 이 생기면 "npm ci" 로 바꿔 주세요. (이슈 #2)
+      - name: 패키지 설치
+        run: npm install
+
+      - name: 테스트 실행
+        run: npm test
