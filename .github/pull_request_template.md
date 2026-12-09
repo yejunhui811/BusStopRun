@@ -18,3 +18,4 @@
 - [ ] `src/core/`를 바꿨다면 테스트도 추가·수정했어요
 - [ ] API 키 같은 비밀 정보가 들어가지 않았어요
 - [ ] 필요하면 문서(README, docs/)도 고쳤어요
+- [ ] `docs/DEVLOG.md`에 오늘 한 일을 남겼어요 (중요한 결정은 `docs/DECISIONS.md`에도)

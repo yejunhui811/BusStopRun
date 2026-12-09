@@ -10,6 +10,25 @@ BusStopRun은 버스 정류장 근처에서 **"지금 달리면 다음 버스를
 - 📱 **기술**: React Native ([Expo](https://expo.dev)) + TypeScript
 - 🚦 **상태**: MVP(첫 버전) 개발 중
 
+[![테스트](https://github.com/yejunhui811/BusStopRun/actions/workflows/test.yml/badge.svg)](https://github.com/yejunhui811/BusStopRun/actions/workflows/test.yml)
+
+---
+
+## 📍 현재 상태 (2026-12-10 기준)
+
+| 항목 | 상태 |
+| --- | --- |
+| 계산 로직 (속도 계산, 탑승 판정, 포인트) | ✅ 테스트 41개 통과 |
+| 알림 → 달리기 → 탑승 → 포인트 흐름 | ✅ 휴대폰 기능을 가짜로 바꿔 끼운 상태에서 동작 확인 |
+| 실제 휴대폰에서 실행 | ⬜ 아직 안 해봄 → [#1](https://github.com/yejunhui811/BusStopRun/issues/1) |
+| `npm install`, `package-lock.json` | ⬜ 아직 안 해봄 → [#2](https://github.com/yejunhui811/BusStopRun/issues/2) |
+| 화면 코드 포함 전체 타입 검사 | ⬜ 아직 안 해봄 → [#3](https://github.com/yejunhui811/BusStopRun/issues/3) |
+| 서울시 버스 API 실제 응답 | ⬜ 아직 안 해봄 → [#4](https://github.com/yejunhui811/BusStopRun/issues/4) |
+
+- 📅 **지금까지 한 일**: [docs/DEVLOG.md](docs/DEVLOG.md) (날짜별 개발 일지)
+- 🤔 **왜 이렇게 만들었나**: [docs/DECISIONS.md](docs/DECISIONS.md) (결정 기록)
+- ✅ **다음에 할 일**: [이슈 목록](https://github.com/yejunhui811/BusStopRun/issues) (`v0.2` 라벨부터, 처음이라면 `good first issue`)
+
 ---
 
 ## 이렇게 동작해요
@@ -119,11 +138,14 @@ BusStopRun/
     ├── FLOW.md               #    서비스 흐름 (그림)
     ├── ARCHITECTURE.md       #    코드 구조와 규칙
     ├── BUS_API.md            #    버스 API 키 발급·사용법
-    └── ROADMAP.md            #    확장 계획
+    ├── ROADMAP.md            #    확장 계획
+    ├── DEVLOG.md             #    📅 날짜별 개발 일지
+    └── DECISIONS.md          #    🤔 결정 기록 (왜 이렇게 만들었나)
 ```
 
-**처음 코드를 본다면** 이 순서로 읽는 걸 추천합니다.
+**처음 합류했다면** 이 순서로 읽는 걸 추천합니다.
 
+0. `docs/DEVLOG.md` 맨 위: 지금 어디까지 왔는지
 1. `src/config.ts`: 앱의 규칙(숫자)
 2. `src/types.ts`: 데이터 모양
 3. `src/flow/handleStopApproach.ts` → `src/flow/handleLocationUpdate.ts`: 전체 흐름
