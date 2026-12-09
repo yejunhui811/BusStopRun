@@ -34,6 +34,8 @@
   - README에 "현재 상태" 추가
   - v0.2 할 일을 [이슈 #1~#10](https://github.com/yejunhui811/BusStopRun/issues?q=label%3Av0.2)으로, 확장 계획을 [이슈 #11~#13](https://github.com/yejunhui811/BusStopRun/issues?q=label%3A%ED%99%95%EC%9E%A5)으로 등록
   - 자동 테스트(GitHub Actions) 추가: `main`에 올리거나 PR을 만들면 `npm test`가 자동 실행됨
+  - 이슈 #1~#10을 [v0.2 마일스톤](https://github.com/yejunhui811/BusStopRun/milestone/1)에 묶음
+  - 첫 버전을 [v0.1.0 릴리스](https://github.com/yejunhui811/BusStopRun/releases/tag/v0.1.0)로 표시 (실제 휴대폰 확인 전이라 Pre-release)
 
 **확인한 것**
 - ✅ 계산 로직 테스트 41개 모두 통과 (`src/core/*.test.ts`)
@@ -43,16 +45,19 @@
   - 같은 정류장 30분 안 재진입 시 알림 안 보냄, 울타리에서 나갈 때는 무시
 - ✅ 계산·흐름 코드(`.ts`) 타입 검사 통과 (화면 `.tsx` 제외)
 - ✅ 문서의 다이어그램(Mermaid) 5개 문법 확인
+- ✅ 첫 자동 테스트 통과: GitHub 서버(리눅스)에서 `npm install` 과 테스트 41개가 모두 성공 → `package.json` 의 패키지 버전이 실제로 설치된다는 것도 확인
 
 **확인 못 한 것** (다음 사람이 꼭 알아야 할 것)
 - ⬜ 실제 휴대폰에서 실행 → [#1](https://github.com/yejunhui811/BusStopRun/issues/1)
-- ⬜ `npm install` 실행, `package-lock.json` 생성 → [#2](https://github.com/yejunhui811/BusStopRun/issues/2)
+- ⬜ `package-lock.json` 생성 (`npm install` 자체는 GitHub 서버에서 성공) → [#2](https://github.com/yejunhui811/BusStopRun/issues/2)
 - ⬜ 화면 코드 포함 전체 타입 검사 → [#3](https://github.com/yejunhui811/BusStopRun/issues/3)
 - ⬜ 서울시 버스 API 실제 키로 응답 확인 → [#4](https://github.com/yejunhui811/BusStopRun/issues/4)
 
 **메모**
 - 초기 세팅이라 `main` 브랜치에 바로 올렸습니다. **다음 작업부터는 브랜치 + PR**로 진행합니다. ([CONTRIBUTING.md](../CONTRIBUTING.md))
 - 처음 두 커밋(`.editorconfig`, 문서·설정)에는 커밋 메시지에 공동 작성자 표시가 있습니다. 이후 커밋부터는 넣지 않기로 했습니다.
+- 커밋 `bcd1663` 의 메시지에는 README·CONTRIBUTING·ROADMAP·PR 템플릿 수정이 적혀 있지만, 실제로는 DEVLOG·DECISIONS만 들어갔고 나머지는 바로 다음 커밋(`490f68b`, `afa85de`)에 들어갔습니다.
+- 자동 테스트 파일(`.github/workflows/test.yml`)은 보안상 별도 권한이 필요해서 GitHub 웹 화면에서 직접 추가했습니다.
 
 **다음 할 일**
 - [#1](https://github.com/yejunhui811/BusStopRun/issues/1) 실제 휴대폰에서 처음 실행해 보기 ← 가장 먼저

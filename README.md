@@ -21,7 +21,8 @@ BusStopRun은 버스 정류장 근처에서 **"지금 달리면 다음 버스를
 | 계산 로직 (속도 계산, 탑승 판정, 포인트) | ✅ 테스트 41개 통과 |
 | 알림 → 달리기 → 탑승 → 포인트 흐름 | ✅ 휴대폰 기능을 가짜로 바꿔 끼운 상태에서 동작 확인 |
 | 실제 휴대폰에서 실행 | ⬜ 아직 안 해봄 → [#1](https://github.com/yejunhui811/BusStopRun/issues/1) |
-| `npm install`, `package-lock.json` | ⬜ 아직 안 해봄 → [#2](https://github.com/yejunhui811/BusStopRun/issues/2) |
+| `npm install` | ✅ GitHub 서버(자동 테스트)에서 설치 성공 |
+| `package-lock.json` | ⬜ 아직 없음 → [#2](https://github.com/yejunhui811/BusStopRun/issues/2) |
 | 화면 코드 포함 전체 타입 검사 | ⬜ 아직 안 해봄 → [#3](https://github.com/yejunhui811/BusStopRun/issues/3) |
 | 서울시 버스 API 실제 응답 | ⬜ 아직 안 해봄 → [#4](https://github.com/yejunhui811/BusStopRun/issues/4) |
 
