@@ -17,17 +17,24 @@
 
 ## 🔜 v0.2: 실제 사용 다듬기
 
-- [ ] 실제 기기 테스트 및 설정값 조정 (300m, 15km/h 등이 적절한지)
-- [ ] 알림 받을 시간대 설정 (예: 출근 07~09시만)
-- [ ] 알림 받을 방향 설정 (집에 돌아올 때 집 앞 정류장 알림 방지)
-- [ ] 포인트 내역 전체 보기 화면
+> 각 항목은 GitHub 이슈로 등록되어 있어요. 맡고 싶은 이슈에 댓글을 남겨 주세요.
+
+- [ ] 실제 휴대폰에서 처음 실행해 보기 → [#1](https://github.com/yejunhui811/BusStopRun/issues/1)
+- [ ] `package-lock.json` 추가 → [#2](https://github.com/yejunhui811/BusStopRun/issues/2)
+- [ ] 화면 코드 포함 전체 타입 검사 + 자동 테스트에 추가 → [#3](https://github.com/yejunhui811/BusStopRun/issues/3)
+- [ ] 서울시 버스 API 실제 키로 응답 확인 → [#4](https://github.com/yejunhui811/BusStopRun/issues/4)
+- [ ] 실제 기기 테스트 및 설정값 조정 (300m, 15km/h 등이 적절한지) → [#5](https://github.com/yejunhui811/BusStopRun/issues/5)
+- [ ] 알림 받을 시간대 설정 (예: 출근 07~09시만) → [#6](https://github.com/yejunhui811/BusStopRun/issues/6)
+- [ ] 알림 받을 방향 설정 (집에 돌아올 때 집 앞 정류장 알림 방지) → [#7](https://github.com/yejunhui811/BusStopRun/issues/7)
+- [ ] 포인트 내역 전체 보기 화면 → [#8](https://github.com/yejunhui811/BusStopRun/issues/8)
 - [ ] 화면이 늘어나면 `expo-router` 도입
-- [ ] 노선이 겹칠 때 탑승 판정 정확도 개선
+- [ ] 노선이 겹칠 때 탑승 판정 정확도 개선 → [#9](https://github.com/yejunhui811/BusStopRun/issues/9)
   - 아이디어: 버스 위치 API(실시간 차량 위치)와 내 위치를 비교해서 "내가 그 버스와 같이 움직이는지" 확인
+- [ ] 안드로이드 배포 빌드에서 서울시 API(http) 허용 → [#10](https://github.com/yejunhui811/BusStopRun/issues/10)
 
 ---
 
-## 🚀 확장 1: 혼잡도 기반 버스 추천
+## 🚀 확장 1: 혼잡도 기반 버스 추천 ([#11](https://github.com/yejunhui811/BusStopRun/issues/11))
 
 **목표**: 지금 오는 버스가 붐비면, 비슷한 노선 중 덜 붐비는 버스를 추천
 
@@ -45,7 +52,7 @@
 
 ---
 
-## 👟 확장 2: 운동화·운동복 브랜드 리워드
+## 👟 확장 2: 운동화·운동복 브랜드 리워드 ([#12](https://github.com/yejunhui811/BusStopRun/issues/12))
 
 **목표**: 버스를 잡아 타고 인증하면 제휴 브랜드 리워드 적립
 
@@ -53,6 +60,7 @@
 | --- | --- |
 | 회원 계정 + 서버 | 지금은 포인트가 휴대폰 안에만 있음. 리워드를 주려면 서버에 기록 필요 |
 | 부정 사용 방지 | 위치 조작 앱으로 포인트를 쌓는 것을 막아야 함 (서버 검증, 하루 적립 한도 등) |
+| 탑승 판정 정확도 | 다른 노선 버스를 타도 인정되는 문제 해결 ([#9](https://github.com/yejunhui811/BusStopRun/issues/9)) |
 | 리워드 교환 화면 | 포인트 → 쿠폰/할인 |
 | 제휴 브랜드별 미션 | 예: "이번 주 5번 달려서 탑승하면 ○○ 러닝화 10% 쿠폰" |
 
@@ -63,7 +71,7 @@
 
 ---
 
-## 🚇 확장 3: 지하철 지원
+## 🚇 확장 3: 지하철 지원 ([#13](https://github.com/yejunhui811/BusStopRun/issues/13))
 
 **목표**: 지하철역 근처에서도 "지금 뛰면 탈 수 있어요" 알림
 
