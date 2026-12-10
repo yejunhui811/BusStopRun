@@ -41,6 +41,8 @@ const MOCK_STOPS: RouteStop[] = MOCK_STOP_NAMES.map((stopName, index) => ({
   stopName,
   order: index + 1,
   location: moveNorth(FIRST_STOP_LOCATION, index * STOP_SPACING_METERS),
+  arsId: `9900${index + 1}`, // 가상의 정류장 번호
+  directionName: '북쪽 종점(가상) 방향',
 }));
 
 /**

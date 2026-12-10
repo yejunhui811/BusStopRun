@@ -17,6 +17,17 @@ import { addFavorite } from '../services/storage';
 import { colors, radius, spacing } from '../theme';
 import type { BusRoute, RouteStop } from '../types';
 
+/**
+ * 정류장 목록에 보여줄 보조 설명. 예: "정류장 번호 01234 · 은평차고지 방향"
+ * 정보가 없으면 빈 칸 대신 안내 문구를 보여줍니다.
+ */
+function describeStop(stop: RouteStop): string {
+  const parts: string[] = [];
+  if (stop.arsId) parts.push(`정류장 번호 ${stop.arsId}`);
+  if (stop.directionName) parts.push(stop.directionName);
+  return parts.length > 0 ? parts.join(' · ') : '방향 정보 없음';
+}
+
 type AddStopScreenProps = {
   /** 저장을 마치거나 뒤로 가기를 누르면 호출 */
   onClose: () => void;
@@ -107,7 +118,11 @@ export function AddStopScreen({ onClose }: AddStopScreenProps) {
           onSubmitEditing={handleSearch}
         />
         <View style={styles.searchButton}>
-          <Button label="검색" onPress={handleSearch} loading={isLoading && selectedRoute === null} />
+          <Button
+            label="검색"
+            onPress={handleSearch}
+            loading={isLoading && selectedRoute === null}
+          />
         </View>
       </View>
 
@@ -144,6 +159,8 @@ export function AddStopScreen({ onClose }: AddStopScreenProps) {
                 <Text style={styles.listTitle}>
                   {stop.order}. {stop.stopName}
                 </Text>
+                {/* 왕복 노선은 같은 이름의 정류장이 두 번 나오므로, 번호와 방향을 같이 보여줍니다. */}
+                <Text style={styles.listSubtitle}>{describeStop(stop)}</Text>
               </Pressable>
             )}
           />
