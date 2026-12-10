@@ -86,7 +86,10 @@ describe('buildAlertMessage (알림 문구)', () => {
     const message = buildAlertMessage(plan, '7016', '광화문');
 
     assert.equal(message.title, '🏃 7016번, 지금 뛰면 탑니다!');
-    assert.equal(message.body, '3분 2초 후 도착 · 시속 8km로 달리면 탈 수 있어요! (광화문까지 약 360m)');
+    assert.equal(
+      message.body,
+      '3분 2초 후 도착 · 시속 8km로 달리면 탈 수 있어요! (광화문까지 약 360m)',
+    );
   });
 
   it('다음 버스를 노릴 때: 안내 문구가 붙는다', () => {

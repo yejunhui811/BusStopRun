@@ -5,9 +5,9 @@
  * 테스트 지도 (testHelpers.ts 의 makeFavorite 기준)
  *
  *   북쪽 ▲
- *        │  1200m  다음3 정류장
- *        │   800m  다음2 정류장
- *        │   400m  다음1 정류장
+ *        │  1200m  다윤3 정류장
+ *        │   800m  다윤2 정류장
+ *        │   400m  다윤1 정류장
  *        │     0m  ★ 내 정류장
  *        │  -300m  알림 받은 위치
  */
@@ -49,7 +49,10 @@ describe('updateChallenge (탑승 판정)', () => {
     assert.equal(result.challenge.status, 'waitingAtStop');
     // 290m 를 120초에 이동 = 약 8.7km/h
     const approachSpeed = result.challenge.approachSpeedKmh;
-    assert.ok(approachSpeed !== null && Math.abs(approachSpeed - 8.7) < 0.1, `속도: ${approachSpeed}`);
+    assert.ok(
+      approachSpeed !== null && Math.abs(approachSpeed - 8.7) < 0.1,
+      `속도: ${approachSpeed}`,
+    );
     challenge = result.challenge;
 
     // 3) 150초 뒤, 정류장에서 기다리는 중 → 변화 없음
@@ -57,7 +60,7 @@ describe('updateChallenge (탑승 판정)', () => {
     assert.equal(result.event, 'none');
     challenge = result.challenge;
 
-    // 4) 220초 뒤, 시속 25km 로 다음1 정류장(400m) 근처 통과 → 탑승!
+    // 4) 220초 뒤, 시속 25km 로 다윤1 정류장(400m) 근처 통과 → 탑승!
     result = updateChallenge(challenge, makeSample(390, 220, 25));
     assert.equal(result.event, 'boarded');
     assert.equal(result.challenge.status, 'boarded');
@@ -73,7 +76,7 @@ describe('updateChallenge (탑승 판정)', () => {
   it('❌ 빠르게 움직여도 노선의 정류장 근처가 아니면 탑승이 아님 (다른 길로 가는 차)', () => {
     const challenge = { ...startTestChallenge(), status: 'waitingAtStop' as const };
 
-    // 200m 지점: 내 정류장과 다음1 정류장 사이, 둘 다 100m 보다 멀다
+    // 200m 지점: 내 정류장과 다윤1 정류장 사이, 둘 다 100m 보다 멀다
     const result = updateChallenge(challenge, makeSample(200, 300, 30));
     assert.equal(result.event, 'none');
   });
