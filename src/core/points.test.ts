@@ -13,10 +13,7 @@ import { calculatePointItems, createPointRecord, sumPoints } from './points';
 import { makeArrival, makeFavorite } from './testHelpers';
 
 /** 원하는 상태와 "정류장까지 온 속도"를 가진 도전 만들기 */
-function makeChallenge(
-  status: Challenge['status'],
-  approachSpeedKmh: number | null,
-): Challenge {
+function makeChallenge(status: Challenge['status'], approachSpeedKmh: number | null): Challenge {
   const plan = planCatch(300, [makeArrival(182)]);
   assert.ok(plan !== null);
   const challenge = createChallenge({

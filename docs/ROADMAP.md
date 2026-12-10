@@ -19,9 +19,11 @@
 
 > 각 항목은 GitHub 이슈로 등록되어 있어요. 맡고 싶은 이슈에 댓글을 남겨 주세요.
 
-- [ ] 실제 휴대폰에서 처음 실행해 보기 → [#1](https://github.com/yejunhui811/BusStopRun/issues/1)
+- [ ] 실제 휴대폰에서 처음 실행해 보기 → [#1](https://github.com/yejunhui811/BusStopRun/issues/1) (방법: [PHONE_TEST.md](PHONE_TEST.md))
+- [x] Expo Go 에서도 실제 정류장 테스트를 할 수 있는 "앱 켜둔 상태로 테스트" 모드
+- [x] 정류장 목록에 정류장 번호·진행 방향 표시, 알림 미리보기 버튼
 - [ ] `package-lock.json` 추가 → [#2](https://github.com/yejunhui811/BusStopRun/issues/2)
-- [ ] 화면 코드 포함 전체 타입 검사 + 자동 테스트에 추가 → [#3](https://github.com/yejunhui811/BusStopRun/issues/3)
+- [x] 화면 코드 포함 전체 타입 검사 + 자동 테스트에 추가 → [#3](https://github.com/yejunhui811/BusStopRun/issues/3)
 - [ ] 서울시 버스 API 실제 키로 응답 확인 → [#4](https://github.com/yejunhui811/BusStopRun/issues/4)
 - [ ] 실제 기기 테스트 및 설정값 조정 (300m, 15km/h 등이 적절한지) → [#5](https://github.com/yejunhui811/BusStopRun/issues/5)
 - [ ] 알림 받을 시간대 설정 (예: 출근 07~09시만) → [#6](https://github.com/yejunhui811/BusStopRun/issues/6)

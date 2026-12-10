@@ -9,11 +9,7 @@
  * calculatePointItems() 안에 항목을 하나씩 추가하면 됩니다.
  */
 
-import {
-  BOARDING_POINTS,
-  RUNNING_BONUS_MIN_SPEED_KMH,
-  RUNNING_BONUS_POINTS,
-} from '../config';
+import { BOARDING_POINTS, RUNNING_BONUS_MIN_SPEED_KMH, RUNNING_BONUS_POINTS } from '../config';
 import type { Challenge, PointItem, PointRecord } from '../types';
 
 /**

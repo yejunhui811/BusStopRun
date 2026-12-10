@@ -63,7 +63,9 @@ export function ChallengeCard({ challenge, now }: ChallengeCardProps) {
       </Text>
       <Text style={styles.detail}>
         목표 속도 시속 {displaySpeedKmh(plan.requiredSpeedKmh)}km ·{' '}
-        {secondsLeft > 0 ? `버스 도착까지 약 ${formatDuration(secondsLeft)}` : '버스 도착 시간이 지났어요'}
+        {secondsLeft > 0
+          ? `버스 도착까지 약 ${formatDuration(secondsLeft)}`
+          : '버스 도착 시간이 지났어요'}
       </Text>
 
       <Text style={styles.guide}>{GUIDE_BY_STATUS[challenge.status]}</Text>

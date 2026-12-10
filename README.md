@@ -14,17 +14,18 @@ BusStopRun은 버스 정류장 근처에서 **"지금 달리면 다음 버스를
 
 ---
 
-## 📍 현재 상태 (2026-12-10 기준)
+## 📍 현재 상태 (2026-12-11 기준)
 
 | 항목 | 상태 |
 | --- | --- |
-| 계산 로직 (속도 계산, 탑승 판정, 포인트) | ✅ 테스트 41개 통과 |
+| 계산 로직 (속도 계산, 탑승 판정, 포인트) | ✅ 테스트 47개 통과 |
 | 알림 → 달리기 → 탑승 → 포인트 흐름 | ✅ 휴대폰 기능을 가짜로 바꿔 끼운 상태에서 동작 확인 |
-| 실제 휴대폰에서 실행 | ⬜ 아직 안 해봄 → [#1](https://github.com/yejunhui811/BusStopRun/issues/1) |
-| `npm install` | ✅ GitHub 서버(자동 테스트)에서 설치 성공 |
+| 설치 (`npm install`) | ✅ Expo SDK 58 권장 버전과 일치 |
 | `package-lock.json` | ⬜ 아직 없음 → [#2](https://github.com/yejunhui811/BusStopRun/issues/2) |
-| 화면 코드 포함 전체 타입 검사 | ⬜ 아직 안 해봄 → [#3](https://github.com/yejunhui811/BusStopRun/issues/3) |
-| 서울시 버스 API 실제 응답 | ⬜ 아직 안 해봄 → [#4](https://github.com/yejunhui811/BusStopRun/issues/4) |
+| 화면 코드 포함 전체 타입 검사 | ✅ 통과 (자동 테스트에서도 실행) |
+| 안드로이드·iOS 앱 번들 빌드 | ✅ 성공 (`npx expo export`) |
+| 서울시 버스 API 연결 | 🔶 서버 응답 확인(http). 실제 키로 응답 확인은 아직 → [#4](https://github.com/yejunhui811/BusStopRun/issues/4) |
+| 실제 휴대폰에서 실행 | ⬜ 아직 안 해봄 → [#1](https://github.com/yejunhui811/BusStopRun/issues/1), 방법: [docs/PHONE_TEST.md](docs/PHONE_TEST.md) |
 
 - 📅 **지금까지 한 일**: [docs/DEVLOG.md](docs/DEVLOG.md) (날짜별 개발 일지)
 - 🤔 **왜 이렇게 만들었나**: [docs/DECISIONS.md](docs/DECISIONS.md) (결정 기록)
@@ -86,10 +87,14 @@ API 키가 없어도 **가짜 데이터(Mock)**로 동작합니다.
    ```
 3. 앱 다시 실행 → 화면 맨 아래가 "버스 데이터: 서울시 버스 API"로 바뀌면 성공
 
-### 실제 정류장 알림(백그라운드) 테스트하기
+### 실제 정류장에서 테스트하기
 
-앱을 꺼둔 상태에서 정류장 알림을 받으려면 백그라운드 위치 기능이 필요한데,
-**Expo Go에서는 이 기능이 제한**됩니다. 실제 기기 테스트는 개발 빌드로 해 주세요.
+👉 단계별 안내: **[docs/PHONE_TEST.md](docs/PHONE_TEST.md)**
+
+- **Expo Go**: 앱을 꺼두면 정류장 알림이 오지 않습니다. (Expo Go 는 백그라운드 위치를 지원하지 않음)
+  대신 홈 화면의 **🧪 앱 켜둔 상태로 테스트**를 켜고 화면을 켜둔 채 정류장에 가면 전체 흐름을 확인할 수 있어요.
+- **알림 미리보기**: 정류장에 가지 않고도, 등록한 정류장의 실제 버스 정보로 어떤 알림이 오는지 볼 수 있어요.
+- **앱을 꺼둔 상태의 알림**은 개발 빌드로 확인해 주세요.
 
 ```bash
 npx expo run:android   # 안드로이드 폰을 USB로 연결한 상태에서
@@ -118,11 +123,14 @@ BusStopRun/
 │   │   ├── boardingDetector.ts #  "버스를 탔나?" 판정
 │   │   ├── points.ts         #    포인트 계산
 │   │   ├── favorites.ts      #    자주 타는 정류장 만들기
+│   │   ├── stopArea.ts       #    "정류장 300m 안에 막 들어왔나?"
 │   │   └── *.test.ts         #    각 파일의 테스트
 │   │
 │   ├── flow/                 # 🔗 핵심 흐름 (core + services 를 이어 붙임)
 │   │   ├── handleStopApproach.ts   # ①② 정류장 접근 → 알림 → 도전 시작
-│   │   └── handleLocationUpdate.ts # ③④ 위치 변화 → 탑승 확인 → 포인트
+│   │   ├── handleLocationUpdate.ts # ③④ 위치 변화 → 탑승 확인 → 포인트
+│   │   ├── handleForegroundLocation.ts # 🧪 앱 켜둔 상태로 테스트 (Expo Go용)
+│   │   └── previewStopAlert.ts     # 👀 알림 미리보기
 │   │
 │   ├── services/             # 📱 휴대폰·외부 기능 (GPS, 알림, 저장소, 버스 API)
 │   │   ├── busApi/           #    버스 API (서울시 실제 / Mock 가짜)
@@ -140,6 +148,7 @@ BusStopRun/
     ├── ARCHITECTURE.md       #    코드 구조와 규칙
     ├── BUS_API.md            #    버스 API 키 발급·사용법
     ├── ROADMAP.md            #    확장 계획
+    ├── PHONE_TEST.md         #    📱 휴대폰에서 실행하기 (단계별)
     ├── DEVLOG.md             #    📅 날짜별 개발 일지
     └── DECISIONS.md          #    🤔 결정 기록 (왜 이렇게 만들었나)
 ```

@@ -21,9 +21,24 @@ export function makeFavorite(): FavoriteStop {
     route: { routeId: 'route-1', routeName: '7016', description: '테스트 노선' },
     stop: { stopId: 'stop-1', stopName: '테스트정류장', order: 10, location: TEST_STOP_LOCATION },
     nextStops: [
-      { stopId: 'stop-2', stopName: '다음1', order: 11, location: moveNorth(TEST_STOP_LOCATION, 400) },
-      { stopId: 'stop-3', stopName: '다음2', order: 12, location: moveNorth(TEST_STOP_LOCATION, 800) },
-      { stopId: 'stop-4', stopName: '다음3', order: 13, location: moveNorth(TEST_STOP_LOCATION, 1200) },
+      {
+        stopId: 'stop-2',
+        stopName: '다음1',
+        order: 11,
+        location: moveNorth(TEST_STOP_LOCATION, 400),
+      },
+      {
+        stopId: 'stop-3',
+        stopName: '다음2',
+        order: 12,
+        location: moveNorth(TEST_STOP_LOCATION, 800),
+      },
+      {
+        stopId: 'stop-4',
+        stopName: '다음3',
+        order: 13,
+        location: moveNorth(TEST_STOP_LOCATION, 1200),
+      },
     ],
   };
 }

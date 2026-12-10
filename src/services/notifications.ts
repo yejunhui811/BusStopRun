@@ -58,13 +58,24 @@ export async function hasNotificationPermission(): Promise<boolean> {
 /**
  * 지금 바로 알림을 띄웁니다.
  *
+ * 알림이 실패해도(권한 거절, 지원하지 않는 환경 등) 오류를 던지지 않고 false 를 돌려줍니다.
+ * → 알림 하나 때문에 "도전 시작"이나 "포인트 지급" 같은 중요한 흐름이 멈추지 않게 하기 위해서입니다.
+ *
+ * @returns 알림을 보냈으면 true, 실패했으면 false
+ *
  * @example
  * await showNotification('🏃 7016번, 지금 뛰면 탑니다!', '3분 후 도착 · 시속 8km로 달리면 탈 수 있어요!');
  */
-export async function showNotification(title: string, body: string): Promise<void> {
-  await Notifications.scheduleNotificationAsync({
-    content: { title, body, sound: true },
-    // 안드로이드는 위에서 만든 채널로 보내고, iOS 는 즉시(null) 보냅니다.
-    trigger: Platform.OS === 'android' ? { channelId: BUS_ALERT_CHANNEL_ID } : null,
-  });
+export async function showNotification(title: string, body: string): Promise<boolean> {
+  try {
+    await Notifications.scheduleNotificationAsync({
+      content: { title, body, sound: true },
+      // 안드로이드는 위에서 만든 채널로 보내고, iOS 는 즉시(null) 보냅니다.
+      trigger: Platform.OS === 'android' ? { channelId: BUS_ALERT_CHANNEL_ID } : null,
+    });
+    return true;
+  } catch (error) {
+    console.warn('[notifications] 알림을 보내지 못했어요', title, error);
+    return false;
+  }
 }

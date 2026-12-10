@@ -30,6 +30,9 @@ type SeoulApiItem = Record<string, string | undefined>;
  *   msgHeader: { headerCd: "0", headerMsg: "정상적으로 처리되었습니다." },
  *   msgBody:   { itemList: [ {...}, {...} ] }
  * }
+ *
+ * 인증키가 없거나 틀리면 위 모양이 아니라 HTTP 401 과 함께 이런 모양으로 옵니다. (2026-12-11 확인)
+ * { "error": "Unauthorized", "message": "serviceKey 파라미터가 필요합니다.", "status": 401 }
  */
 async function requestItems(
   baseUrl: string,
@@ -43,7 +46,9 @@ async function requestItems(
 
   const response = await fetch(url);
   if (!response.ok) {
-    throw new Error(`서울시 버스 API 요청 실패 (HTTP ${response.status}): ${path}`);
+    // 서버가 알려준 이유(예: "serviceKey 파라미터가 필요합니다.")를 같이 보여줘야 원인을 찾기 쉽습니다.
+    const reason = await readErrorReason(response);
+    throw new Error(`서울시 버스 API 요청 실패 (HTTP ${response.status}): ${reason}`);
   }
 
   const json = await response.json();
@@ -64,6 +69,19 @@ async function requestItems(
   }
   // 결과가 1개일 때 배열이 아닌 객체로 오는 경우를 대비합니다.
   return Array.isArray(itemList) ? itemList : [itemList];
+}
+
+/**
+ * 실패한 응답에서 "왜 실패했는지" 글자를 꺼냅니다.
+ * 응답이 JSON 이 아니거나 이유가 없으면 '이유를 알 수 없음' 을 돌려줍니다.
+ */
+async function readErrorReason(response: Response): Promise<string> {
+  try {
+    const json = await response.json();
+    return json?.message ?? json?.msgHeader?.headerMsg ?? '이유를 알 수 없음';
+  } catch {
+    return '이유를 알 수 없음';
+  }
 }
 
 /**
@@ -95,13 +113,11 @@ export function createSeoulBusApi(serviceKey: string, baseUrl = DEFAULT_BASE_URL
         strSrch: routeNumber.trim(),
       });
 
-      return items.map(
-        (item): BusRoute => ({
-          routeId: item.busRouteId ?? '',
-          routeName: item.busRouteNm ?? '',
-          description: `${item.stStationNm ?? '?'} → ${item.edStationNm ?? '?'}`,
-        }),
-      );
+      return items.map((item): BusRoute => ({
+        routeId: item.busRouteId ?? '',
+        routeName: item.busRouteNm ?? '',
+        description: `${item.stStationNm ?? '?'} → ${item.edStationNm ?? '?'}`,
+      }));
     },
 
     /**
@@ -113,15 +129,16 @@ export function createSeoulBusApi(serviceKey: string, baseUrl = DEFAULT_BASE_URL
         busRouteId: routeId,
       });
 
-      return items.map(
-        (item): RouteStop => ({
-          stopId: item.station ?? '',
-          stopName: item.stationNm ?? '',
-          order: Number(item.seq),
-          // gpsY = 위도, gpsX = 경도
-          location: { latitude: Number(item.gpsY), longitude: Number(item.gpsX) },
-        }),
-      );
+      return items.map((item): RouteStop => ({
+        stopId: item.station ?? '',
+        stopName: item.stationNm ?? '',
+        order: Number(item.seq),
+        // gpsY = 위도, gpsX = 경도
+        location: { latitude: Number(item.gpsY), longitude: Number(item.gpsX) },
+        // arsId = 정류장 표지판의 5자리 번호, direction = 진행 방향(다음에 향하는 곳)
+        arsId: item.arsId,
+        directionName: item.direction ? `${item.direction} 방향` : undefined,
+      }));
     },
 
     /**

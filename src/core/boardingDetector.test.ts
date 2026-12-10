@@ -49,7 +49,10 @@ describe('updateChallenge (탑승 판정)', () => {
     assert.equal(result.challenge.status, 'waitingAtStop');
     // 290m 를 120초에 이동 = 약 8.7km/h
     const approachSpeed = result.challenge.approachSpeedKmh;
-    assert.ok(approachSpeed !== null && Math.abs(approachSpeed - 8.7) < 0.1, `속도: ${approachSpeed}`);
+    assert.ok(
+      approachSpeed !== null && Math.abs(approachSpeed - 8.7) < 0.1,
+      `속도: ${approachSpeed}`,
+    );
     challenge = result.challenge;
 
     // 3) 150초 뒤, 정류장에서 기다리는 중 → 변화 없음

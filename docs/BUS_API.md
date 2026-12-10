@@ -42,12 +42,14 @@ EXPO_PUBLIC_SEOUL_BUS_API_KEY=여기에_Decoding_키_붙여넣기
 | 기능 | 주소 | 주요 입력 | 주요 응답 |
 | --- | --- | --- | --- |
 | 노선 검색 | `busRouteInfo/getBusRouteList` | `strSrch` (노선 번호) | `busRouteId`, `busRouteNm` |
-| 노선별 정류장 | `busRouteInfo/getStaionByRoute` | `busRouteId` | `station`, `stationNm`, `seq`, `gpsX`, `gpsY` |
+| 노선별 정류장 | `busRouteInfo/getStaionByRoute` | `busRouteId` | `station`, `stationNm`, `seq`, `gpsX`, `gpsY`, `arsId`(정류장 번호), `direction`(진행 방향) |
 | 도착 정보 | `arrive/getArrInfoByRoute` | `stId`, `busRouteId`, `ord` | `exps1/2` (도착까지 초), `arrmsg1/2`, 혼잡도 |
 
-- 기본 주소: `http://ws.bus.go.kr/api/rest`
+- 기본 주소: `http://ws.bus.go.kr/api/rest` (2026-12-11 확인: http 는 응답, https 는 응답 없음 → [D-012](DECISIONS.md#d-012))
 - `getStaionByRoute`의 "Staion"은 오타처럼 보이지만 **실제 주소**입니다.
 - 응답은 `resultType=json`으로 받습니다.
+- 인증키가 없거나 틀리면 HTTP 401 과 함께 `{"error":"Unauthorized","message":"serviceKey 파라미터가 필요합니다.","status":401}` 모양으로 옵니다. 앱은 이 `message` 를 오류 창에 그대로 보여줍니다.
+- 키가 제대로 동작하는지는 앱의 **알림 미리보기** 버튼으로 바로 확인할 수 있어요.
 
 ### 혼잡도 (향후 기능용)
 
