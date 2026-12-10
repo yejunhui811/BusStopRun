@@ -3,8 +3,7 @@
 # main 에 코드가 올라오거나 Pull Request 가 만들어지면 GitHub 가 자동으로 테스트를 돌립니다.
 # 결과는 PR 화면 아래쪽, 또는 저장소의 "Actions" 탭에서 볼 수 있어요. (✅ 통과 / ❌ 실패)
 #
-# 지금은 계산 로직 테스트(npm test)만 돌립니다.
-# 타입 검사(npm run typecheck)는 이슈 #3 에서 확인한 뒤 추가할 예정입니다.
+# 하는 일: 패키지 설치 → 타입 검사(화면 코드 포함) → 계산 로직 테스트
 
 name: 테스트
 
@@ -15,7 +14,7 @@ on:
 
 jobs:
   test:
-    name: 계산 로직 테스트
+    name: 타입 검사 + 계산 로직 테스트
     runs-on: ubuntu-latest
 
     steps:
@@ -30,6 +29,10 @@ jobs:
       # package-lock.json 이 생기면 "npm ci" 로 바꿔 주세요. (이슈 #2)
       - name: 패키지 설치
         run: npm install
+
+      # 화면(.tsx) 코드까지 포함해서 타입이 맞는지 확인합니다. (이슈 #3)
+      - name: 타입 검사
+        run: npm run typecheck
 
       - name: 테스트 실행
         run: npm test
