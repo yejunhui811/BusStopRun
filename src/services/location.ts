@@ -45,6 +45,15 @@ export async function requestLocationPermissions(): Promise<LocationPermissionSt
   return { foreground: true, background: background.status === 'granted' };
 }
 
+/**
+ * "앱 사용 중" 위치 권한만 요청합니다. (앱 켜둔 상태로 테스트할 때는 이것만 있으면 됨)
+ * @returns 허용되면 true
+ */
+export async function requestForegroundLocationPermission(): Promise<boolean> {
+  const foreground = await Location.requestForegroundPermissionsAsync();
+  return foreground.status === 'granted';
+}
+
 /** 현재 위치 권한 상태를 확인합니다. (요청 창은 띄우지 않음) */
 export async function getLocationPermissionState(): Promise<LocationPermissionState> {
   const foreground = await Location.getForegroundPermissionsAsync();
@@ -115,12 +124,48 @@ export async function startBoardingTracking(): Promise<void> {
   });
 }
 
-/** 탑승 확인용 위치 추적을 멈춥니다. (도전이 끝나면 호출) */
+/**
+ * 탑승 확인용 위치 추적을 멈춥니다. (도전이 끝나면 호출)
+ *
+ * 멈추는 데 실패해도 오류를 던지지 않습니다.
+ * (Expo Go 처럼 애초에 추적을 시작할 수 없는 환경에서도 도전 종료·포인트 지급은 끝까지 진행되어야 하므로)
+ */
 export async function stopBoardingTracking(): Promise<void> {
-  const isRunning = await Location.hasStartedLocationUpdatesAsync(TASK_NAMES.boardingTracking);
-  if (isRunning) {
-    await Location.stopLocationUpdatesAsync(TASK_NAMES.boardingTracking);
+  try {
+    const isRunning = await Location.hasStartedLocationUpdatesAsync(TASK_NAMES.boardingTracking);
+    if (isRunning) {
+      await Location.stopLocationUpdatesAsync(TASK_NAMES.boardingTracking);
+    }
+  } catch (error) {
+    console.warn('[location] 위치 추적을 멈추지 못했어요', error);
   }
+}
+
+// ─────────────────────────────────────────────
+// 3) 앱을 켜둔 상태에서만 위치 받기 (Expo Go 테스트용)
+// ─────────────────────────────────────────────
+
+/**
+ * 앱 화면이 켜져 있는 동안만 위치를 받습니다.
+ *
+ * Expo Go 에서는 백그라운드 위치(지오펜스, 백그라운드 추적)를 쓸 수 없어서,
+ * 휴대폰으로 실제 정류장에 가서 테스트할 때 이 방법을 대신 씁니다. (components/ForegroundTestCard.tsx)
+ *
+ * @param onSample 새 위치가 올 때마다 호출할 함수
+ * @returns 멈추는 함수 (호출하면 위치 받기를 멈춤)
+ */
+export async function watchForegroundLocation(
+  onSample: (sample: LocationSample) => void,
+): Promise<() => void> {
+  const subscription = await Location.watchPositionAsync(
+    {
+      accuracy: Location.Accuracy.High,
+      timeInterval: 5_000, // 5초마다 (안드로이드)
+      distanceInterval: 10, // 또는 10m 움직일 때마다
+    },
+    (location) => onSample(toLocationSample(location)),
+  );
+  return () => subscription.remove();
 }
 
 // ─────────────────────────────────────────────

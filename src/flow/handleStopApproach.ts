@@ -16,7 +16,11 @@
  */
 
 import { ALERT_COOLDOWN_MINUTES, ALERT_RADIUS_METERS } from '../config';
-import { createChallenge, isChallengeFinished, isChallengeTimedOut } from '../core/boardingDetector';
+import {
+  createChallenge,
+  isChallengeFinished,
+  isChallengeTimedOut,
+} from '../core/boardingDetector';
 import { buildAlertMessage, planCatch } from '../core/catchPlanner';
 import { busApi, mockBusApi } from '../services/busApi';
 import { startBoardingTracking } from '../services/location';
@@ -108,7 +112,13 @@ export async function handleStopApproach(
 
   // 실제 상황에서만 GPS 추적을 켭니다. (데모는 dev/demoScenario.ts 가 가짜 위치를 넣어줌)
   if (!isDemo) {
-    await startBoardingTracking();
+    try {
+      await startBoardingTracking();
+    } catch (error) {
+      // Expo Go 처럼 백그라운드 위치를 쓸 수 없는 환경에서는 여기서 실패합니다.
+      // 도전은 그대로 두고, "앱 켜둔 상태로 테스트" 모드(flow/handleForegroundLocation.ts)가 위치를 넣어 줍니다.
+      console.warn('[handleStopApproach] 백그라운드 위치 추적을 시작하지 못했어요', error);
+    }
   }
 
   return { challengeStarted: true, reason: message.title, plan };
