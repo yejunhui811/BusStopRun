@@ -23,19 +23,19 @@ export function makeFavorite(): FavoriteStop {
     nextStops: [
       {
         stopId: 'stop-2',
-        stopName: '다윤1',
+        stopName: '다음1',
         order: 11,
         location: moveNorth(TEST_STOP_LOCATION, 400),
       },
       {
         stopId: 'stop-3',
-        stopName: '다윤2',
+        stopName: '다음2',
         order: 12,
         location: moveNorth(TEST_STOP_LOCATION, 800),
       },
       {
         stopId: 'stop-4',
-        stopName: '다윤3',
+        stopName: '다음3',
         order: 13,
         location: moveNorth(TEST_STOP_LOCATION, 1200),
       },
